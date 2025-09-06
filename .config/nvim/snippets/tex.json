@@ -1,0 +1,32 @@
+{
+  "2x2 bmatrix": {
+    "prefix": "2matb",
+    "body": [
+      "\\$\\$",
+      "\\begin{bmatrix}",
+      "\t${1:a} & ${2:b} \\\\\\\\",
+      "\t${3:c} & ${4:d}",
+      "\\end{bmatrix}",
+      "\\$\\$"
+    ],
+    "description" : "2x2 bracket matrix inside mathmode"
+  },
+  "3x3 bmatrix": {
+    "prefix": "3matb",
+    "body": [
+      "\\$\\$",
+      "\\begin{bmatrix}",
+      "\t${1:a1} & ${2:b1} & ${3:c1} \\\\\\\\",
+      "\t${4:a2} & ${5:b2} & ${6:c2} \\\\\\\\",
+      "\t${7:a3} & ${8:b3} & ${9:c3} \\\\\\\\",
+      "\\end{bmatrix}",
+      "\\$\\$"
+    ],
+    "description" : "3x3 bracket matrix inside mathmode"
+  },
+  "Italic": {
+    "prefix": "tit",
+    "body": "\\textit{${1}}",
+    "description" : "Italic text formatting"
+  }
+}

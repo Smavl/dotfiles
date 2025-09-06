@@ -1,0 +1,205 @@
+#
+# wm independent hotkeys
+#
+
+
+## terminal emulator
+#super + Return
+#	alacritty	
+super + {_,shift +}Return
+	{alacritty, bspc rule -a \* -o state=floating && alacritty}
+	
+
+# program launcher
+#super + @space
+#	dmenu_run -fn 'Hack-11:normal'
+super + @space
+    rofi -show combi -modes combi -combi-modes "drun,run,ssh"
+    # sh -c 'rofi -show drun -modes combi -combi-modes "window,drun,run,ssh" -theme $ROFIT'
+    # rofi -show {run,drun,window} -theme $HOME/rofi-collection/dracula/dracula.rasi
+
+# make sxhkd reload its configuration files:
+super + Escape
+	pkill -USR1 -x sxhkd
+
+# rofi
+
+super + shift + b
+	rofi-bluetooth
+#
+# bspwm hotkeys
+#
+
+# quit/restart bspwm
+super + alt + {q,r}
+	bspc {quit,wm -r}
+
+# close and kill
+super + {_,shift + }w
+	bspc node -{c,k}
+
+# alternate between the tiled and monocle layout
+super + m
+	bspc desktop -l next
+
+# send the newest marked node to the newest preselected node
+super + y
+	bspc node newest.marked.local -n newest.!automatic.local
+
+# swap the current node and the biggest window
+super + g
+	bspc node -s biggest.window
+
+#
+# state/flags
+#
+
+# set the window state
+super + {t,shift + t,s,f}
+	bspc node -t {tiled,pseudo_tiled,floating,fullscreen}
+
+# set the node flags
+super + ctrl + {m,x,y,z}
+	bspc node -g {marked,locked,sticky,private}
+
+#
+# focus/swap
+#
+
+# focus the node in the given direction
+super + {_,shift + }{h,j,k,l}
+	bspc node -{f,s} {west,south,north,east}
+
+# focus the node for the given path jump
+super + {p,b,comma,period}
+	bspc node -f @{parent,brother,first,second}
+
+# focus the next/previous window in the current desktop
+super + {_,shift + }c
+	bspc node -f {next,prev}.local.!hidden.window
+
+# focus the next/previous desktop in the current monitor
+super + bracket{left,right}
+	bspc desktop -f {prev,next}.local
+
+
+# focus the older or newer node in the focus history
+#super + {o,i}
+#	bspc wm -h off; \
+#	bspc node {older,newer} -f; \
+#	bspc wm -h on
+
+# focus or send to the given desktop
+super + {_,shift + }{1-9,0}
+	bspc {desktop -f,node -d} '^{1-9,10}'
+
+#
+# preselect
+#
+
+# preselect the direction
+super + ctrl + {h,j,k,l}
+	bspc node -p {west,south,north,east}
+
+# preselect the ratio
+super + ctrl + {1-9}
+	bspc node -o 0.{1-9}
+
+# cancel the preselection for the focused node
+super + ctrl + space
+	bspc node -p cancel
+
+# cancel the preselection for the focused desktop
+super + ctrl + shift + space
+	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+
+#
+# move/resize
+#
+
+# expand a window by moving one of its side outward
+super + alt + {h,j,k,l}
+	bspc node -z {left -30 0,bottom 0 30,top 0 -30,right 30 0}
+
+# contract a window by moving one of its side inward
+super + alt + shift + {h,j,k,l}
+	bspc node -z {right -30 0,top 0 30,bottom 0 -30,left 30 0}
+
+# move a floating window
+super + {Left,Down,Up,Right}
+	bspc node -v {-20 0,0 20,0 -20,20 0}
+
+# custom
+# keyboard buttons XF86[...]
+# mute vol
+XF86AudioMute
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
+# 50p vol
+shift + XF86AudioMute
+	pactl set-sink-volume @DEFAULT_SINK@ 50%
+
+# vol + 10p
+XF86AudioRaiseVolume
+	pactl set-sink-volume @DEFAULT_SINK@ +10% && dunstify -t 700 -r 1 "`pactl get-sink-volume @DEFAULT_SINK@ | head -n1 | sed -e 's,.* \([0-9][0-9]*\)%.*,\1,'`"
+# vol -10p
+XF86AudioLowerVolume
+	pactl set-sink-volume @DEFAULT_SINK@ -10% && dunstify -t 700 -r 1 "`pactl get-sink-volume @DEFAULT_SINK@ | head -n1 | sed -e 's,.* \([0-9][0-9]*\)%.*,\1,'`"
+# Launch qute, pavu
+super + o ; {q,p,t}
+	{qutebrowser,pavucontrol,thunar}
+#Cycle workspaces
+super + {ae,oslash}
+	bspc desktop -f {prev,next}.occupied
+
+super + shift {ae,oslash}
+	bspc desktop -f {prev,next}
+# screenshot
+super + shift + s
+	flameshot gui
+# ru kb-layout
+XF86Calculator
+	setxkbmap dk
+
+shift + XF86Calculator
+	setxkbmap ru
+
+# rofi file launcher
+super + shift + less
+	~/.config/rofi/scripts/rofi-file-selector/rofi-file-selector.sh
+
+# focus the last node/desktop
+super + grave
+	bspc node -f last
+
+# rofi window switcher
+super + Tab
+	rofi -show window 
+
+# focus the last node/desktop
+alt + Tab
+	bspc desktop -f last
+
+# Old
+# focus the last node/desktop
+# super + {grave,Tab}
+# 	bspc {node,desktop} -f last
+
+# tabbed
+# add to tabbed container
+ctrl + alt + {Left,Down,Up,Right}
+    tabc attach $(bspc query -N -n) {$(bspc query -N -n west),$(bspc query -N -n south),$(bspc query -N -n north),$(bspc query -N -n east)}
+# create/remove from tabbed container
+super + z 
+    id=$(bspc query -N -n); \
+    [[ "$(tabc printclass $id)" == "tabbed" ]] \
+    && tabc detach $id \
+    || tabc create $id 
+
+# toggle autoattach in tabbed container
+super + shift + z 
+    tabc autoattach $(bspc query -N -n)
+
+# lock script 
+shift + alt + l
+    ~/scripts/lock.sh
+

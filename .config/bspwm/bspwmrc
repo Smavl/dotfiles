@@ -1,0 +1,59 @@
+#! /bin/sh
+export ROFIT="$HOME/rofi-collection/dracula/dracula.rasi"
+
+
+pgrep -x sxhkd > /dev/null || sxhkd -m 1 &
+
+# bspc monitor eDP -d 1 2 3 4 5 6 7 8 9 0
+# bspc monitor eDP -d 1 2 3 4 5 6 7 8 #9 0
+# bspc monitor DisplayPort-0 -d  9 0
+
+if [[ $(xrandr -q | grep "DisplayPort-0 connected") ]]; then
+	xrandr --output DisplayPort-0 --right-of eDP --mode $(xrandr | grep "DisplayPort-0" -A 1 | awk '{print $1}' | sed -n '2p')
+	bspc monitor eDP -d 1 2 3 4 5 6 7 8
+	bspc monitor DisplayPort-0 -d  9 0
+else
+	xrandr --output DisplayPort-0 --off
+	bspc monitor eDP -d 1 2 3 4 5 6 7 8 9 0
+fi
+
+
+bspc config focus_follows_pointer true
+bspc config border_width 3
+bspc config window_gap 10
+bspc config split_ratio 0.55
+bspc config borderless_monocle true
+bspc config gapless_monocle true
+bspc config top_padding 28
+
+
+#bspc config normal_border_color		"#4C3A60"
+bspc config normal_border_color		"#00AFD8"
+bspc config active_border_color		"#00AFD8"
+bspc config focused_border_color	"#FC5349"
+#bspc config focused_border_color	"#FE3078"
+bspc config presel_feedback_color	"#FFCD40"
+
+#Rules
+# -a == -add
+# bspc rule -a Gimp desktop='^8' state=floating follow=on
+# bspc rule -a Chromium desktop='^2'
+# bspc rule -a mplayer2 state=floating
+# bspc rule -a splash state=floating
+# bspc rule -a Kupfer.py focus=on
+# bspc rule -a Screenkey manage=off
+#RRules
+bspc rule -a Zathura state=tiled
+bspc rule -a Thunar state=floating
+bspc rule -a battle.net.exe state=floating
+# bspc rule -a discord desktop='^9'
+
+#autostart
+wmname LG3D &
+caffeine &
+dunst &
+$HOME/scripts/mousepad.sh &
+$HOME/scripts/fehbg.sh &
+$HOME/.config/polybar/launch.sh &
+setxkbmap -option caps:escape 
+#bash /home/spagok/.config/bspwm/bspwm_colors.sh &

@@ -1,0 +1,190 @@
+return {
+  --- Tree sitter
+  {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    -- config = function()
+    -- local configs = require("nvim-treesitter.configs")
+    config = function()
+      require("nvim-treesitter.configs").setup({
+        ensure_installed = { "c", "lua", "vim", "vimdoc", "rust", "python", "bash", "go" },
+        sync_install = false, --- Async installation
+        auto_install = true, --- Alternative: Add the language to `ensure_installed` instead
+        highlight = {
+          enable = true,
+        },
+        indent = { enable = true },
+        ignore_install = { "javascript" },
+        -- modules = {}
+      })
+    end
+  },
+
+--- LSP config
+  { --- for .lua
+    "folke/lazydev.nvim",
+    ft = "lua", -- only load on lua files
+    opts = {
+      library = {
+        -- See the configuration section for more details
+        -- Load luvit types when the `vim.uv` word is found
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },
+    },
+  },
+  {
+    -- Main LSP Configuration
+    'neovim/nvim-lspconfig',
+    dependencies = {
+      -- Automatically install LSPs and related tools to stdpath for Neovim
+      { 'williamboman/mason.nvim', config = true }, -- NOTE: Must be loaded before dependents
+      'williamboman/mason-lspconfig.nvim',
+      'WhoIsSethDaniel/mason-tool-installer.nvim',
+      'saghen/blink.cmp',
+
+      -- Useful status updates for LSP.
+      -- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
+      { 'j-hui/fidget.nvim', opts = {} },
+
+    },
+
+    opts = {
+      servers = {
+      -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
+        lua_ls = {
+          -- capabilities = {},
+          settings = {
+            Lua = {
+              -- completion = {
+              --   callSnippet = 'Replace',
+              -- },
+              diagnostics = { disable = { 'missing-fields' } },
+            },
+          },
+        },
+        -- rust_analyzer = {
+        --   -- settings = {
+        --   --   ['rust-analyzer'] = {
+        --   --     diagnostics = {
+        --   --       enable = false;
+        --   --     }
+        --   --   }
+        --   -- }
+        -- },
+        pyright = {},
+        gopls = {},
+      },
+    },
+    config = function(_, opts)
+        --  This function gets run when an LSP attaches to a particular buffer.
+        --    That is to say, every time a new file is opened that is associated with
+        --    an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
+        --    function will be executed to configure the current buffer
+        vim.api.nvim_create_autocmd('LspAttach', {
+        callback = function(event)
+          --  Note:
+          --  To jump back, press <C-t>.
+
+
+          -- FZF-Lua -- LSP keymaps
+          vim.keymap.set("n", "gd", require('fzf-lua').lsp_definitions, { desc = "[G]oto [D]efinition" })
+          vim.keymap.set("n", "gr", require('fzf-lua').lsp_references, { desc = "[G]oto [R]eferences"})
+          -- Jump to the implementation of the word under your cursor.
+          --  Useful when your language has ways of declaring types without an actual implementation.
+          vim.keymap.set("n", "<leader>gi", require('fzf-lua').lsp_implementations, { desc = "[G]oto [I]mplementation"})
+          vim.keymap.set("n", "<leader>gt", require('fzf-lua').lsp_typedefs, { desc = "[G]oto [T]type defs"})
+
+          -- Fuzzy find all the symbols in your current document.
+          --  Symbols are things like variables, functions, types, etc.
+          vim.keymap.set("n", "<leader>ss", require('fzf-lua').lsp_document_symbols, { desc = "[S]how Document [S]ymbols"})
+          -- Might change to sw or sws
+          vim.keymap.set("n", "<leader>sws", require('fzf-lua').lsp_workspace_symbols, { desc = "[S]how [W]orkspace [S]ymbols"})
+          vim.keymap.set("n", "<leader>st", require('fzf-lua').treesitter, { desc = "[S]how [T]reesitter symbols"})
+          vim.keymap.set("n", "<leader>sdd", require('fzf-lua').diagnostics_document, { desc = "Show Document [D]iagnostics"})
+          vim.keymap.set("n", "<leader>sdw", require('fzf-lua').diagnostics_workspace, { desc = "Show [W]orkspace [D]iagnostics"})
+          vim.keymap.set("n", "<leader>ca", require('fzf-lua').lsp_code_actions, { desc = "List [C]ode [A]ctions"})
+          -- omni search how does it work?
+          vim.keymap.set("n", "<leader>so", require('fzf-lua').lsp_finder, { desc = "Omni search"})
+
+
+          -- Rename the variable under your cursor.
+          --  Most Language Servers support renaming across files, etc.
+          vim.keymap.set("n",'<leader>rn', vim.lsp.buf.rename, { desc = "[R]e[n]ame" })
+
+          -- WARN: This is not Goto Definition, this is Goto Declaration.
+          --  For example, in C this would take you to the header.
+          vim.keymap.set("n", "<leader>gD", vim.lsp.buf.declaration, { desc = "[G]oto [D]eclaration"})
+
+        end,
+      })
+      -- LSP servers and clients are able to communicate to each other what features they support.
+      --  By default, Neovim doesn't support everything that is in the LSP specification.
+      --  When you add nvim-cmp, luasnip, etc. Neovim now has *more* capabilities.
+      --  So, we create new capabilities with nvim cmp, and then broadcast that to the servers.
+      -- local capabilities = vim.lsp.protocol.make_client_capabilities()
+      -- capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
+
+      -- Enable the following language servers
+      --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
+      --
+      --  Add any additional override configuration in the following tables. Available keys are:
+      --  - cmd (table): Override the default command used to start the server
+      --  - filetypes (table): Override the default list of associated filetypes for the server
+      --  - capabilities (table): Override fields in capabilities. Can be used to disable certain LSP features.
+      --  - settings (table): Override the default settings passed when initializing the server.
+      --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
+
+      -- Ensure the servers and tools above are installed
+      --  To check the current status of installed tools and/or manually install
+      --  other tools, you can run
+      --    :Mason
+      --
+      --  You can press `g?` for help in this menu.
+      -- require('mason').setup()
+      local lspconfig = require('lspconfig')
+        for server, config in pairs(opts.servers) do
+        -- passing config.capabilities to blink.cmp merges with the capabilities in your
+        -- `opts[server].capabilities, if you've defined it
+        config.capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
+        lspconfig[server].setup(config)
+      end
+
+      -- You can add other tools here that you want Mason to install
+      -- for you, so that they are available from within Neovim.
+      -- local ensure_installed = vim.tbl_keys(servers or {})
+      -- vim.list_extend(ensure_installed, {
+      --   'stylua', -- Used to format Lua code
+      -- })
+      -- require('mason-tool-installer').setup { ensure_installed = ensure_installed }
+
+      -- require('mason-lspconfig').setup {
+      --   handlers = {
+      --     function(server_name)
+      --       local server = opts[server_name] or {}
+      --       -- This handles overriding only values explicitly passed
+      --       -- by the server configuration above. Useful when disabling
+      --       -- certain features of an LSP (for example, turning off formatting for ts_ls)
+      --       server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
+      --       require('lspconfig')[server_name].setup(server)
+      --     end,
+      --   },
+      -- }
+    end,
+  },
+  -- coqtail 
+  {
+    "whonore/Coqtail",
+    ft = "coq",
+    init = function()
+    end,
+    config = function()
+      -- vim.api.nvim_set_keymap('n', '<leader>cc', '<Plug>CoqStart', {})
+      -- vim.api.nvim_set_keymap('n', '<leader>cq', '<Plug>CoqStop', {})
+      -- vim.api.nvim_set_keymap('n', '<leader>cn', '<Plug>CoqNext', {})
+      -- vim.api.nvim_set_keymap('n', '<leader>cu', '<Plug>CoqUndo', {})
+      -- vim.api.nvim_set_keymap('n', '<leader>cl', '<Plug>CoqToLine', {})
+    end,
+  },
+
+}
+

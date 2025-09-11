@@ -18,7 +18,7 @@ cheatsh() {
 eval "$(zoxide init bash)"
 
 # ocaml 
-eval $(opam env --switch=default)
+# eval $(opam env --switch=default)
 
 # fzf 
 eval "$(fzf --bash)"
@@ -50,15 +50,17 @@ alias cdd='cd ..'
 alias cdp='cd $_'
 alias vim='nvim'
 alias cal='cal -m --week'
-alias Knapper='/home/spagok/docs/laptop/xevKeypress'
-alias ghidra='/opt/ghidra/ghidra_11.1.2_PUBLIC/ghidraRun'
-alias ghidra='/opt/ghidra/ghidra_*/ghidraRun'
+alias za='zathura'
+# alias Knapper='/home/spagok/docs/laptop/xevKeypress'
+# alias ghidra='/opt/ghidra/ghidra_11.1.2_PUBLIC/ghidraRun'
+# alias ghidra='/opt/ghidra/ghidra_*/ghidraRun'
+alias ghidra='echo "Setup ghidra again"'
 alias baS='source $HOME/.bashrc'
 alias obsidian='./apps/obsidian'
-alias cyril='pqiv pics/misc/keyboard.png --background-pattern=WHITE & disown'
-alias dwn='& disown'
-alias pomotroid='pomotroid --disable-gpu-sandbox & disown'
-alias bat_health='upower -i /org/freedesktop/UPower/devices/battery_BAT0'
+# alias cyril='pqiv pics/misc/keyboard.png --background-pattern=WHITE & disown'
+# alias dwn='& disown'
+# alias pomotroid='pomotroid --disable-gpu-sandbox & disown'
+alias bat_health='upower -i /org/freedesktop/UPower/devices/battery_BAT1'
 # alias cheatsh=$cheatsh
 # PS1='[\u@\h \W]\$ '
 # PS1='\033[2J[\u@\h \W]\$ ' # troll (clear screen)

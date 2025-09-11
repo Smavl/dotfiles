@@ -103,8 +103,8 @@ return {
         sources = {}
       },
       sources = {
-        -- default = { 'lsp', 'path', 'snippets', 'buffer' },
-        default = { 'lsp', 'path', 'buffer' },
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+        -- default = { 'lsp', 'path', 'buffer' },
       },
       -- snippets = { preset = 'default'},
     },

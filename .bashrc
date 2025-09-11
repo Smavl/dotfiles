@@ -43,7 +43,8 @@ export VISUAL="nvim"
 
 # Alias
 alias wbcam='mpv av://v4l2:/dev/video0 --profile=low-latency --untimed'
-alias ls='ls -F --color=auto'
+alias ls='ls -a -F --color=auto'
+alias ll='ls -al -F --color=auto'
 alias pS='sudo pacman -S'
 alias ppS='sudo pacman -Syu'
 alias cdd='cd ..'

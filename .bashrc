@@ -54,8 +54,8 @@ alias cal='cal -m --week'
 alias za='zathura'
 # alias Knapper='/home/spagok/docs/laptop/xevKeypress'
 # alias ghidra='/opt/ghidra/ghidra_11.1.2_PUBLIC/ghidraRun'
-# alias ghidra='/opt/ghidra/ghidra_*/ghidraRun'
-alias ghidra='echo "Setup ghidra again"'
+alias ghidra='/opt/ghidra*/ghidraRun'
+# alias ghidra='echo "Setup ghidra again"'
 alias baS='source $HOME/.bashrc'
 alias obsidian='./apps/obsidian'
 # alias cyril='pqiv pics/misc/keyboard.png --background-pattern=WHITE & disown'
@@ -85,6 +85,9 @@ export GEM_HOME=~/.ruby/
 export PATH="$PATH:~/.ruby/bin"
 export PATH="$PATH:~/.dotnet/tools"
 export PATH="$PATH:/home/spagok/.local/share/gem/ruby/3.3.0/bin"
+export PATH="$PATH:/home/smavl/gitclones/walker/target/release/"
+export PATH="$PATH:/home/smavl/scripts/"
+# export PATH=/bin:$PATH
 
 pfetch
 echo "<C-t> : Output fzf selection from 'pwd'"

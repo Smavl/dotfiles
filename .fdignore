@@ -1,0 +1,14 @@
+#.cache/
+#.dotnet/
+#.gradle/
+#.ipython/
+#.java/
+#.local/
+#.mozilla/
+#.opam/
+#.pki/
+#.ssh/
+#.texlive/
+#.vscode/
+
+go/

@@ -141,12 +141,13 @@ return {
       --
       --  You can press `g?` for help in this menu.
       -- require('mason').setup()
-      local lspconfig = require('lspconfig')
+      -- local lspconfig = require('lspconfig')
         for server, config in pairs(opts.servers) do
         -- passing config.capabilities to blink.cmp merges with the capabilities in your
         -- `opts[server].capabilities, if you've defined it
         config.capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
-        lspconfig[server].setup(config)
+        -- lspconfig[server].setup(config)
+		vim.lsp.config[server] = config
       end
 
       -- You can add other tools here that you want Mason to install
@@ -169,20 +170,6 @@ return {
       --     end,
       --   },
       -- }
-    end,
-  },
-  -- coqtail 
-  {
-    "whonore/Coqtail",
-    ft = "coq",
-    init = function()
-    end,
-    config = function()
-      -- vim.api.nvim_set_keymap('n', '<leader>cc', '<Plug>CoqStart', {})
-      -- vim.api.nvim_set_keymap('n', '<leader>cq', '<Plug>CoqStop', {})
-      -- vim.api.nvim_set_keymap('n', '<leader>cn', '<Plug>CoqNext', {})
-      -- vim.api.nvim_set_keymap('n', '<leader>cu', '<Plug>CoqUndo', {})
-      -- vim.api.nvim_set_keymap('n', '<leader>cl', '<Plug>CoqToLine', {})
     end,
   },
 

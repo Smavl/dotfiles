@@ -153,7 +153,8 @@ require('lazy').setup({
 
   -- Languages
   require 'plugins/vimtex',
-  require('plugins/rust')
+  require'plugins/rust',
+  require'plugins/coq'
 })
 
 -- vim: ts=2 sts=2 sw=2 et

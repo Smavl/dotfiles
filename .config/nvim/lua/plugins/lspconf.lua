@@ -1,26 +1,58 @@
 return {
   --- Tree sitter
+  -- old before the dev said no and left
+  -- {
+  --   "nvim-treesitter/nvim-treesitter",
+  --   build = ":TSUpdate",
+  --   branch = "main",
+  --   lazy = false,
+  --   -- config = function()
+  --   -- local configs = require("nvim-treesitter.configs")
+  --   config = function()
+  --     require("nvim-treesitter.configs").setup({
+  --       ensure_installed = {
+  --         "c",
+  --         "lua",
+  --         "vim",
+  --         "vimdoc",
+  --         "rust",
+  --         "python",
+  --         "bash",
+  --         "go",
+  --         "dockerfile" },
+  --       sync_install = false, --- Async installation
+  --       auto_install = true, --- Alternative: Add the language to `ensure_installed` instead
+  --       highlight = {
+  --         enable = true,
+  --       },
+  --       indent = { enable = true },
+  --       ignore_install = { "javascript" },
+  --       -- modules = {}
+  --     })
+  --   end
+  -- },
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-    -- config = function()
-    -- local configs = require("nvim-treesitter.configs")
-    config = function()
-      require("nvim-treesitter.configs").setup({
-        ensure_installed = { "c", "lua", "vim", "vimdoc", "rust", "python", "bash", "go" },
-        sync_install = false, --- Async installation
-        auto_install = true, --- Alternative: Add the language to `ensure_installed` instead
-        highlight = {
-          enable = true,
-        },
-        indent = { enable = true },
-        ignore_install = { "javascript" },
-        -- modules = {}
-      })
-    end
   },
-
---- LSP config
+  {
+    "MeanderingProgrammer/treesitter-modules.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    opts = {
+      ensure_installed = {
+        "c", "lua", "vim", "vimdoc",
+        "rust", "python", "bash", "go", "dockerfile",
+      },
+      auto_install = true,
+      highlight = { enable = true },
+      indent = { enable = true },
+      ignore_install = {},
+    },
+  },
+  --
+  --- LSP config
   { --- for .lua
     "folke/lazydev.nvim",
     ft = "lua", -- only load on lua files
@@ -31,6 +63,14 @@ return {
         { path = "${3rd}/luv/library", words = { "vim%.uv" } },
       },
     },
+  },
+  -- neoconf: to "manage global and project-local settings."
+  {
+    "folke/neoconf.nvim",
+    priority = 1000,
+    config = function()
+      require("neoconf").setup()
+    end
   },
   {
     -- Main LSP Configuration
@@ -50,7 +90,7 @@ return {
 
     opts = {
       servers = {
-      -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
+        -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         lua_ls = {
           -- capabilities = {},
           settings = {
@@ -72,15 +112,22 @@ return {
         --   -- }
         -- },
         pyright = {},
-        gopls = {},
+        gopls = {
+          settings = {
+            gopls = {
+              buildFlags =  {"-tags=integration"}
+            }
+          }
+        },
+        expert = {}
       },
     },
     config = function(_, opts)
-        --  This function gets run when an LSP attaches to a particular buffer.
-        --    That is to say, every time a new file is opened that is associated with
-        --    an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
-        --    function will be executed to configure the current buffer
-        vim.api.nvim_create_autocmd('LspAttach', {
+      --  This function gets run when an LSP attaches to a particular buffer.
+      --    That is to say, every time a new file is opened that is associated with
+      --    an lsp (for example, opening `main.rs` is associated with `rust_analyzer`) this
+      --    function will be executed to configure the current buffer
+      vim.api.nvim_create_autocmd('LspAttach', {
         callback = function(event)
           --  Note:
           --  To jump back, press <C-t>.
@@ -142,12 +189,23 @@ return {
       --  You can press `g?` for help in this menu.
       -- require('mason').setup()
       -- local lspconfig = require('lspconfig')
-        for server, config in pairs(opts.servers) do
-        -- passing config.capabilities to blink.cmp merges with the capabilities in your
-        -- `opts[server].capabilities, if you've defined it
+      local neoconf = require('neoconf')
+      for server, config in pairs(opts.servers) do
+        -- Add capabilities for blink.cmp
         config.capabilities = require('blink.cmp').get_lsp_capabilities(config.capabilities)
-        -- lspconfig[server].setup(config)
-		vim.lsp.config[server] = config
+
+        -- Work around for neoconf
+        local neoconf_settings = neoconf.get(server)
+        if neoconf_settings then
+          -- Deep merge settings.
+          -- Note: simple merge might be enough for buildFlags
+          config.settings = vim.tbl_deep_extend("force", config.settings or {}, neoconf_settings)
+        end
+
+
+        --- Otherwise set up the server the native way
+        vim.lsp.config[server] = config
+        vim.lsp.enable(server)
       end
 
       -- You can add other tools here that you want Mason to install

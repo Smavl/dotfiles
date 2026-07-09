@@ -46,5 +46,11 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+
+--- LLM 
+
+--- Copilot  add in the plugin in 'plugin/llm'
+-- vim.keymap.set('i', '<M-c>', function() require("copilot.suggestion").toggle_auto_trigger() end, { desc = "Toggle Copilot Auto Trigger" })
+
 -- vim: ts=2 sts=2 sw=2 et
 

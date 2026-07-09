@@ -8,7 +8,6 @@ niri
 waybar
 swaylock
 swaybg
-#wofi
 
 batsignal
 tlp
@@ -27,10 +26,3 @@ xxd
 fzf
 fd
 locate
-# walker
-elephant # aur
-elephant-calc
-elephant-desktopapplications
-elephant-files
-elephant-providerlist
-elephant-runner

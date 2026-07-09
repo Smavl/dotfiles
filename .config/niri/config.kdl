@@ -15,8 +15,8 @@ input {
             // For example:
             layout "dk"
 	    variant "nodeadkeys"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-            options "caps:escape"
+            // I use xremap now instead, see the systemd unit for it
+            // options "caps:escape" # 
 
             // If this section is empty, niri will fetch xkb settings
             // from org.freedesktop.locale1. You can control these using
@@ -119,7 +119,8 @@ output "DP-1" {
 
     // mode "2880x1920@120.00"
 
-    // scale 1
+    // 1.5 for virt-man helps
+    scale 1.5
 
     // transform "normal"
 
@@ -298,9 +299,14 @@ layout {
 spawn-at-startup "waybar"
 // spawn-at-startup "swaybg -i /home/smavl/Pictures/wallpapers/sun-chad.jpg -m fill"
 spawn-at-startup "mako"
-spawn-at-startup "elephant"
+
+// spawn-at-startup "~/scripts/clipboard_sync.sh"
+
 // sudo ln -s /home/smavl/gitclones/walker/target/release/walker /usr/local/bin/walker
-spawn-at-startup "walker --gapplication-service"
+
+// systemd services instead
+// spawn-at-startup "elephant"
+// spawn-at-startup "walker --gapplication-service"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -387,6 +393,15 @@ window-rule {
 //   backdrop-color "transparent"
 // }
 
+recent-windows {
+    // Pre-select the "Output" scope when switching windows.
+    binds {
+        Mod+Tab         { next-window     scope="output"; }
+        Mod+Shift+Tab   { previous-window scope="output"; }
+        Mod+grave       { next-window     scope="output" filter="app-id"; }
+        Mod+Shift+grave { previous-window scope="output" filter="app-id"; }
+    }
+}
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
@@ -401,15 +416,18 @@ binds {
 
     // Mod-Shift-/, which is usually the same as Mod-?,
     // shows a list of important hotkeys.
-    Mod+Shift+F12 { show-hotkey-overlay; }
+    // Mod+Shift+F12 { show-hotkey-overlay; }
+    Mod+Shift+S { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     // Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     // Mod+Shift+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Mod+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
-    Mod+Shift+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker" "-m" "files"; }
-    // Mod+Space hotkey-overlay-title="Run an Application: walker" { spawn-sh "walker"; }
+    // Mod+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
+    // Mod+Shift+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker" "-m" "files"; }
+    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+
+    Mod+Shift+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
     Shift+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
@@ -456,19 +474,19 @@ binds {
     Mod+Up    { focus-window-up; }
     // Mod+K     { focus-window-up; }
 
-    Mod+Ctrl+Left  { move-column-left; }
-    Mod+Ctrl+Down  { move-window-down; }
-    Mod+Ctrl+Up    { move-window-up; }
-    Mod+Ctrl+Right { move-column-right; }
-    Mod+Ctrl+H     { move-column-left; }
-    Mod+Ctrl+J     { move-window-down; }
-    Mod+Ctrl+K     { move-window-up; }
-    Mod+Ctrl+L     { move-column-right; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
 
     // Alternative commands that move across workspaces when reaching
     // the first or last window in a column.
-    Mod+J     { focus-window-or-workspace-down; }
-    Mod+K     { focus-window-or-workspace-up; }
+    Mod+J hotkey-overlay-title="Move focus up (also applies to tabbed)"   { focus-window-or-workspace-down; }
+    Mod+K hotkey-overlay-title="Move focus down (also applies to tabbed) "   { focus-window-or-workspace-up; }
     // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
     // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
 
@@ -477,14 +495,14 @@ binds {
     Mod+Ctrl+Home { move-column-to-first; }
     Mod+Ctrl+End  { move-column-to-last; }
 
-    Mod+Shift+Left  { focus-monitor-left; }
-    Mod+Shift+Down  { focus-monitor-down; }
-    Mod+Shift+Up    { focus-monitor-up; }
-    Mod+Shift+Right { focus-monitor-right; }
-    Mod+Shift+H     { focus-monitor-left; }
-    Mod+Shift+J     { focus-monitor-down; }
-    Mod+Shift+K     { focus-monitor-up; }
-    Mod+Shift+L     { focus-monitor-right; }
+    Mod+Ctrl+Left  { focus-monitor-left; }
+    Mod+Ctrl+Down  { focus-monitor-down; }
+    Mod+Ctrl+Up    { focus-monitor-up; }
+    Mod+Ctrl+Right { focus-monitor-right; }
+    Mod+Ctrl+H     { focus-monitor-left; }
+    Mod+Ctrl+J     { focus-monitor-down; }
+    Mod+Ctrl+K     { focus-monitor-up; }
+    Mod+Ctrl+L     { focus-monitor-right; }
 
     Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
     Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
@@ -602,9 +620,11 @@ binds {
     // Mod+R { switch-preset-column-width-back; }
     Mod+Shift+R { switch-preset-window-height; }
     Mod+Ctrl+R { reset-window-height; }
+
+
+    // full screen 
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
-
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".
     Mod+Ctrl+F { expand-column-to-available-width; }
@@ -623,11 +643,11 @@ binds {
     // Pixel sizes use logical, or scaled, pixels. I.e. on an output with scale 2.0,
     // set-column-width "100" will make the column occupy 200 physical screen pixels.
     Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
+    Mod+Plus{ set-column-width "+10%"; }
 
     // Finer height adjustments when in column with other windows.
     Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+Shift+Plus { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
     Mod+V       { toggle-window-floating; }
@@ -637,7 +657,7 @@ binds {
     // Windows in this column will appear as vertical tabs,
     // rather than stacked on top of each other.
     // Mod+W { toggle-column-tabbed-display; } // 
-    Super+T { toggle-column-tabbed-display; }
+    Mod+T hotkey-overlay-title="Toggle tabbed" { toggle-column-tabbed-display; }
 
     // Actions to switch layouts.
     // Note: if you uncomment these, make sure you do NOT have
@@ -650,6 +670,7 @@ binds {
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
+    Alt+Shift+S hotkey-overlay-title="Screenshot" { screenshot; }
 
     // Applications such as remote-desktop clients and software KVM switches may
     // request that niri stops processing the keyboard shortcuts defined here
@@ -672,6 +693,10 @@ binds {
 
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
+    WAYLAND_DISPLAY "wayland-1"
     DISPLAY ":0"
     _JAVA_AWT_WM_NONREPARENTING "1"
+    // to fix burp and ghidra
+    _JAVA_OPTIONS "-Dsun.java2d.uiScale=2 -Dsun.java2d.dpiaware=true"
+    GDK_SCALE "2"
 }

@@ -1,2 +1,14 @@
 [general]
 import = ["~/.config/alacritty/aura-theme.toml"]
+
+[window]
+
+
+# padding.x = 5
+# padding.y = 5
+
+[keyboard]
+  [[keyboard.bindings]]
+  key = "Return"
+  mods = "Control|Shift"
+  action = "SpawnNewInstance"

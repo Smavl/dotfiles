@@ -48,6 +48,10 @@ require('lazy').setup({
       -- Set the color scheme
       vim.cmd.colorscheme("dracula")
       vim.cmd("hi link BlinkCmpGhostText Comment")
+      -- color 
+      -- #fab387
+      -- vim.api.nvim_set_hl(0, "CopilotSuggestion", { fg = "#83a598", italic = true, force = true })
+      -- vim.api.nvim_set_hl(0, "CopilotSuggestion", { fg = "#fab387", italic = true, force = true })
     end,
   },
   -- Which key
@@ -75,6 +79,7 @@ require('lazy').setup({
     "folke/snacks.nvim",
     --- @type snacks.Config
     opts = {
+      -- Indent "snack" is enabled below:
       indent = {
         -- your indent configuration comes here
         -- or leave it empty to use the default settings
@@ -123,7 +128,8 @@ require('lazy').setup({
         info = {  "#2563EB" },
         hint = {  "#10B981" },
         default = { "#7C3AED" },
-        test = { "#FF00FF" },
+        -- test = { "#FF00FF" },
+        test = { "#FF440F" },
         -- error = { "DiagnosticError", "ErrorMsg", "#DC2626" },
         -- warning = { "DiagnosticWarn", "WarningMsg", "#FBBF24" },
         -- info = { "DiagnosticInfo", "#2563EB" },
@@ -146,6 +152,7 @@ require('lazy').setup({
 
   -- fzf-lua 
   require 'plugins/fzf',
+  require 'plugins/oil',
 
   -- LSP, Completion etc.
   require 'plugins/lspconf',
@@ -154,7 +161,10 @@ require('lazy').setup({
   -- Languages
   require 'plugins/vimtex',
   require'plugins/rust',
-  require'plugins/coq'
+  require'plugins/coq',
+  require'plugins/typst',
+  -- LLM
+  require'plugins/llm'
 })
 
 -- vim: ts=2 sts=2 sw=2 et

@@ -12,6 +12,9 @@ return {
       -- calling `setup` is optional for customization
       require("fzf-lua").setup({})
 
+      -- Set fzf-lua to be the default picker
+      require("fzf-lua").register_ui_select()
+
       -- KEYMAPS 
       -- Buffers and files
       vim.keymap.set("n", "<c-p>", require('fzf-lua').files, { desc = "Find files in path" })

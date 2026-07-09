@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=11.4.2
+Name=Ghidra
+Comment=The Ghidra Software Reverse Engineering (SRE) Suite
+Path=/opt/ghidra
+Exec=/opt/ghidra/ghidraRun
+Icon=/opt/ghidra/support/ghidra.ico
+Terminal=false
+Categories=Development

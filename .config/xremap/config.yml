@@ -1,0 +1,37 @@
+# modmap is for key-to-key remapping like xmodmap. Note that remapping a key to a modifier key, e.g. CapsLock to Control_L, is supported only in modmap since keymap handles modifier keys differently.
+modmap:
+  - name: Global
+    remap:
+      # CapsLock -> Escape
+      CapsLock: Esc
+
+
+# keymap is for remapping a sequence of key combinations to another sequence of key combinations or other actions.
+
+keymap:
+  - name: "Easy braces" 
+    remap: 
+      ALT_R-SEMICOLON: ALT_R-KEY_7
+      ALT_R-APOSTROPHE: ALT_R-KEY_0
+  - name: "Easy brackets" 
+    remap: 
+      ALT_R-SHIFT-SEMICOLON: ALT_R-KEY_8
+      ALT_R-SHIFT-APOSTROPHE: ALT_R-KEY_9
+
+# Examples 
+#
+# modmap:
+#   - name: Except Chrome
+#     application:
+#       not: Google-chrome
+#     remap:
+#       CapsLock: Esc
+# keymap:
+#   - name: Emacs binding
+#     application:
+#       only: Slack
+#     remap:
+#       C-b: left
+#       C-f: right
+#       C-p: up
+#       C-n: down

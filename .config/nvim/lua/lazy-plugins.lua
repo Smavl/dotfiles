@@ -161,8 +161,8 @@ require('lazy').setup({
   -- Languages
   require 'plugins/vimtex',
   require'plugins/rust',
-  require'plugins/coq',
   require'plugins/typst',
+  require'plugins/peek',
   -- LLM
   require'plugins/llm'
 })

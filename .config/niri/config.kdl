@@ -365,6 +365,14 @@ window-rule {
     open-floating true
 }
 
+// peek.nvim markdown preview (chromium --app): open beside nvim without stealing focus.
+// Match on app-id: chromium sets the title only after the window opens, too late for open-focused.
+window-rule {
+    match app-id="^chrome-localhost__-Default$"
+    open-focused false
+    default-column-width { proportion 0.5; }
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {

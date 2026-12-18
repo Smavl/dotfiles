@@ -51,7 +51,8 @@
       "backlight",
       // "wireplumber",
       "pulseaudio",
-      "battery"
+      "battery",
+      "power-profiles-daemon"
     ],
   },
   "group/group-4": {
@@ -392,6 +393,17 @@
     "format": "{icon}  {capacity}%",
     "format-icons": ["", "", "", "", ""],
     "max-length": 40
+  },
+    "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+      "default": "D",
+      "performance": "P",
+      "balanced": "B",
+      "power-saver": "PS"
+    }
   },
   // "battery": {
   //   "states": {

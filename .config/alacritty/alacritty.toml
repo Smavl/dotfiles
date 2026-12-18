@@ -12,3 +12,8 @@ import = ["~/.config/alacritty/aura-theme.toml"]
   key = "Return"
   mods = "Control|Shift"
   action = "SpawnNewInstance"
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"

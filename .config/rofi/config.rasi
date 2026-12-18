@@ -1,0 +1,12 @@
+configuration {
+  modes: "drun,recursivebrowser";
+  show-icons: true;
+  drun-display-format: "{name}";
+  sort: false;              /* keep most-used apps on top */
+  disable-history: false;
+  display-drun: "";
+  display-recursivebrowser: "";
+  display-dmenu: "";
+}
+
+@theme "catppuccin-mocha"

@@ -120,6 +120,7 @@ output "DP-1" {
     // mode "2880x1920@120.00"
 
     // 1.5 for virt-man helps
+    // scale 1.5
     scale 1.5
 
     // transform "normal"
@@ -296,17 +297,9 @@ layout {
 // See the binds section below for more spawn examples.
 
 // NOTE: STARTUP
-spawn-at-startup "waybar"
-// spawn-at-startup "swaybg -i /home/smavl/Pictures/wallpapers/sun-chad.jpg -m fill"
-spawn-at-startup "mako"
+// waybar, mako, swaybg run as systemd user services (wanted by niri.service)
 
 // spawn-at-startup "~/scripts/clipboard_sync.sh"
-
-// sudo ln -s /home/smavl/gitclones/walker/target/release/walker /usr/local/bin/walker
-
-// systemd services instead
-// spawn-at-startup "elephant"
-// spawn-at-startup "walker --gapplication-service"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -428,14 +421,15 @@ binds {
     Mod+Shift+S { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    // Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    // Mod+Shift+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    // Mod+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker"; }
-    // Mod+Shift+Space hotkey-overlay-title="Run an Application: walker" { spawn "walker" "-m" "files"; }
-    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    // Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "rofi" "-show" "drun"; }
 
-    Mod+Shift+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    // fd --type f --search-path .config --search-path . | rofi -dmenu | xargs xdg-open
+    Mod+Shift+Space hotkey-overlay-title="open a file (Fuzzy finding)" { spawn-sh "fd --type f --search-path .config --search-path . | rofi -dmenu | xargs xdg-open"; }
+
+    // backup
+    Mod+Alt+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
     Shift+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
@@ -706,5 +700,6 @@ environment {
     _JAVA_AWT_WM_NONREPARENTING "1"
     // to fix burp and ghidra
     _JAVA_OPTIONS "-Dsun.java2d.uiScale=2 -Dsun.java2d.dpiaware=true"
+    QT_AUTO_SCREEN_SCALE_FACTOR ""
     GDK_SCALE "2"
 }

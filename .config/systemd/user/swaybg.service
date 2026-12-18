@@ -4,5 +4,5 @@ After=graphical-session.target
 Requisite=graphical-session.target
 
 [Service]
-ExecStart=/usr/bin/swaybg -m fill -i "%h/Pictures/wallpapers/sun-chad.jpg"
+ExecStart=/usr/bin/swaybg -m fill -i "%h/Pictures/wallpapers/headhunters_base-2880x1920.png"
 Restart=on-failure

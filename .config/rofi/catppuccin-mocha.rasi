@@ -1,0 +1,94 @@
+/* Catppuccin Mocha, mauve accent: matches waybar */
+* {
+  base:     #1e1e2e;
+  mantle:   #181825;
+  crust:    #11111b;
+  surface0: #313244;
+  surface1: #45475a;
+  overlay0: #6c7086;
+  text:     #cdd6f4;
+  subtext0: #a6adc8;
+  mauve:    #cba6f7;
+  red:      #f38ba8;
+
+  font: "JetBrainsMono Nerd Font 10";
+  background-color: transparent;
+  text-color: @text;
+}
+
+window {
+  width: 900px;
+  location: center;
+  background-color: @base;
+  border: 2px solid;
+  border-color: @mauve;
+  border-radius: 8px;
+}
+
+mainbox {
+  padding: 16px;
+  spacing: 12px;
+  children: [ inputbar, message, listview ];
+}
+
+inputbar {
+  padding: 10px 14px;
+  spacing: 10px;
+  background-color: @mantle;
+  border-radius: 6px;
+  children: [ prompt, entry ];
+}
+
+prompt { text-color: @mauve; }
+
+entry {
+  placeholder: "Search";
+  placeholder-color: @overlay0;
+  cursor: text;
+}
+
+message {
+  padding: 8px 14px;
+  background-color: @mantle;
+  border-radius: 6px;
+}
+textbox { text-color: @subtext0; }
+
+listview {
+  lines: 12;
+  columns: 1;
+  fixed-height: false;
+  scrollbar: false;
+  spacing: 2px;
+}
+
+element {
+  padding: 8px 14px;
+  spacing: 12px;
+  border-radius: 6px;
+}
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal {
+  background-color: @mauve;
+  text-color: @crust;
+}
+element normal.urgent, element alternate.urgent { text-color: @red; }
+element normal.active, element alternate.active { text-color: @mauve; }
+
+element-icon { size: 20px; }
+element-text {
+  text-color: inherit;
+  vertical-align: 0.5;
+  highlight: bold;
+}
+
+mode-switcher { spacing: 6px; }
+button {
+  padding: 6px;
+  border-radius: 6px;
+  text-color: @overlay0;
+}
+button selected {
+  background-color: @surface0;
+  text-color: @mauve;
+}

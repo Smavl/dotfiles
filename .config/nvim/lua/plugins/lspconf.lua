@@ -44,6 +44,7 @@ return {
       ensure_installed = {
         "c", "lua", "vim", "vimdoc",
         "rust", "python", "bash", "go", "dockerfile",
+        "markdown", "markdown_inline",
       },
       auto_install = true,
       highlight = { enable = true },
@@ -111,7 +112,30 @@ return {
         --   --   }
         --   -- }
         -- },
-        pyright = {},
+        pyright = {
+          settings = {
+            -- pyright = {}
+            python = {
+              analysis = {
+                diagnosticSeverityOverrides = {
+                  -- Ignores e.g. `from lib import *`
+                  reportWildcardImportFromLibrary = "none",
+                  -- sometimes x.y is reported as being nonexisting
+                  reportAttributeAccessIssue = "none",
+                  -- obvious
+                  -- reportUnusedImport = "none",
+                  -- reportUnusedVariable = "none",
+                  -- For the error: `is not a known attribute of "None"`
+                  -- reportOptionalMemberAccess = "none",  -- x.method() where x: Foo | None
+                  -- reportOptionalSubscript = "none",     -- x[0] where x might be None
+                  -- reportOptionalCall = "none",          -- x() where x might be None
+                  -- reportOptionalIterable = "none",      -- for i in x where x might be None
+                  -- reportOptionalOperand = "none",       -- x + 1 where x might be None
+                },
+              },
+            },
+          },
+        },
         gopls = {
           settings = {
             gopls = {
@@ -119,7 +143,8 @@ return {
             }
           }
         },
-        expert = {}
+        expert = {},
+        tinymist = {},
       },
     },
     config = function(_, opts)
@@ -133,34 +158,43 @@ return {
           --  To jump back, press <C-t>.
 
 
+          -- Buffer-local, so the maps only exist where an LSP is attached
+          local map = function(mode, lhs, rhs, desc)
+            vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
+          end
+
           -- FZF-Lua -- LSP keymaps
-          vim.keymap.set("n", "gd", require('fzf-lua').lsp_definitions, { desc = "[G]oto [D]efinition" })
-          vim.keymap.set("n", "gr", require('fzf-lua').lsp_references, { desc = "[G]oto [R]eferences"})
+          map("n", "gd", require('fzf-lua').lsp_definitions, "[G]oto [D]efinition")
+          -- Override Neovim's gr* defaults (:help lsp-defaults) with fzf-lua pickers.
+          -- grn, gra, grx and gO stay as the built-in defaults.
+          map("n", "grr", require('fzf-lua').lsp_references, "References")
+          map("n", "gri", require('fzf-lua').lsp_implementations, "Implementation")
+          map("n", "grt", require('fzf-lua').lsp_typedefs, "Type definition")
           -- Jump to the implementation of the word under your cursor.
           --  Useful when your language has ways of declaring types without an actual implementation.
-          vim.keymap.set("n", "<leader>gi", require('fzf-lua').lsp_implementations, { desc = "[G]oto [I]mplementation"})
-          vim.keymap.set("n", "<leader>gt", require('fzf-lua').lsp_typedefs, { desc = "[G]oto [T]type defs"})
+          map("n", "<leader>gi", require('fzf-lua').lsp_implementations, "[G]oto [I]mplementation")
+          map("n", "<leader>gt", require('fzf-lua').lsp_typedefs, "[G]oto [T]type defs")
 
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
-          vim.keymap.set("n", "<leader>ss", require('fzf-lua').lsp_document_symbols, { desc = "[S]how Document [S]ymbols"})
+          map("n", "<leader>ss", require('fzf-lua').lsp_document_symbols, "[S]how Document [S]ymbols")
           -- Might change to sw or sws
-          vim.keymap.set("n", "<leader>sws", require('fzf-lua').lsp_workspace_symbols, { desc = "[S]how [W]orkspace [S]ymbols"})
-          vim.keymap.set("n", "<leader>st", require('fzf-lua').treesitter, { desc = "[S]how [T]reesitter symbols"})
-          vim.keymap.set("n", "<leader>sdd", require('fzf-lua').diagnostics_document, { desc = "Show Document [D]iagnostics"})
-          vim.keymap.set("n", "<leader>sdw", require('fzf-lua').diagnostics_workspace, { desc = "Show [W]orkspace [D]iagnostics"})
-          vim.keymap.set("n", "<leader>ca", require('fzf-lua').lsp_code_actions, { desc = "List [C]ode [A]ctions"})
+          map("n", "<leader>sws", require('fzf-lua').lsp_workspace_symbols, "[S]how [W]orkspace [S]ymbols")
+          map("n", "<leader>st", require('fzf-lua').treesitter, "[S]how [T]reesitter symbols")
+          map("n", "<leader>sdd", require('fzf-lua').diagnostics_document, "Show Document [D]iagnostics")
+          map("n", "<leader>sdw", require('fzf-lua').diagnostics_workspace, "Show [W]orkspace [D]iagnostics")
+          map("n", "<leader>ca", require('fzf-lua').lsp_code_actions, "List [C]ode [A]ctions")
           -- omni search how does it work?
-          vim.keymap.set("n", "<leader>so", require('fzf-lua').lsp_finder, { desc = "Omni search"})
+          map("n", "<leader>so", require('fzf-lua').lsp_finder, "Omni search")
 
 
           -- Rename the variable under your cursor.
           --  Most Language Servers support renaming across files, etc.
-          vim.keymap.set("n",'<leader>rn', vim.lsp.buf.rename, { desc = "[R]e[n]ame" })
+          map("n", "<leader>rn", vim.lsp.buf.rename, "[R]e[n]ame")
 
           -- WARN: This is not Goto Definition, this is Goto Declaration.
           --  For example, in C this would take you to the header.
-          vim.keymap.set("n", "<leader>gD", vim.lsp.buf.declaration, { desc = "[G]oto [D]eclaration"})
+          map("n", "<leader>gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
         end,
       })

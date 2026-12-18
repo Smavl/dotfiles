@@ -99,6 +99,7 @@ require('lazy').setup({
     },
     config = function()
       require("mini.pairs").setup()
+      require("mini.surround").setup()
       -- require("mini.indentscope").setup()
     end
   },

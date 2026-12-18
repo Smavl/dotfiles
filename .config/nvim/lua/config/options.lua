@@ -69,4 +69,3 @@ vim.opt.scrolloff = 10
 
 vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 -- vim: ts=2 sts=2 sw=2 et
-

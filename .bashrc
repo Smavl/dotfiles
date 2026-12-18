@@ -63,7 +63,6 @@ alias terraform='tofu'
 PS1="[\[\033[34m\]\u\[\033[m\]@\[\033[34m\]\h:\[\033[36;1m\]\w\[\033[m\]]\$ "
 #PS1="\e[0;36m\][\[\e[0;34m\]\u\[\e[0;31m\]@\[\e[0;34m\]\h\[\e[0m\] \W/\e[0;36m]\e[0m\$ "
 
-alias claude="/home/smavl/.claude/local/claude"
 
 
 export PATH="/usr/bin:$PATH"
@@ -84,10 +83,19 @@ export PATH="$PATH:/home/spagok/.local/share/gem/ruby/3.3.0/bin"
 export PATH="$PATH:/home/smavl/scripts/"
 export PATH="$PATH:/home/smavl/dev/bin/"
 # export PATH=/bin:$PATH
+export PATH="$PATH:$(ruby -e 'print Gem.user_dir')/bin"
 
 # source
 source /usr/share/doc/pkgfile/command-not-found.bash
 #source /usr/share/nvm/init-nvm.sh
+
+export PATH="/home/smavl/.pixi/bin:$PATH"
+
+# Added by Antigravity CLI installer
+export PATH="/home/smavl/.local/bin:$PATH"
+export PATH="$PATH:/usr/lib/emscripten"
+
+[ -r ~/.config/hx8/token ] && export HX8_WEB_TOKEN="$(cat ~/.config/hx8/token)"
 
 pfetch
 

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Show or set the Framework laptop battery charge limit.
+# Usage: fwbatlimit [PERCENT]
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+    exec sudo framework_tool --charge-limit
+fi
+
+if [[ ! $1 =~ ^[0-9]+$ ]] || (( $1 < 1 || $1 > 100 )); then
+    echo "Usage: fwbatlimit [PERCENT 1-100]" >&2
+    exit 1
+fi
+
+exec sudo framework_tool --charge-limit "$1"
